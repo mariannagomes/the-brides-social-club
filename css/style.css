@@ -1,0 +1,1441 @@
+/* ============================================================================
+   THE BRIDE'S SOCIAL CLUB — EDITORIAL LUXURY STYLESHEET
+   Palette:
+   - Cherry red:     #C92F43
+   - Bubblegum pink: #F4A8C3
+   - Butter yellow:  #F5DC86
+   - Warm cream:     #FFF8EB
+   - Deep burgundy:  #591C32
+   - Chocolate brown:#38241F
+============================================================================ */
+
+:root {
+  --color-cherry: #C92F43;
+  --color-pink: #F4A8C3;
+  --color-butter: #F5DC86;
+  --color-cream: #FFF8EB;
+  --color-burgundy: #591C32;
+  --color-chocolate: #38241F;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+
+  --border-ink: 1.5px solid var(--color-chocolate);
+  --shadow-hard: 6px 6px 0px var(--color-chocolate);
+  --shadow-cherry: 6px 6px 0px var(--color-cherry);
+  --transition-editorial: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-chocolate);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.door-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 9999;
+  background: var(--color-cherry);
+  color: var(--color-cream);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+.container {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+}
+
+/* Typography Utilities */
+.micro-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.italic-display {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.section {
+  padding: clamp(4.5rem, 9vw, 8rem) 0;
+  border-bottom: var(--border-ink);
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-header--light {
+  color: var(--color-cream);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  margin: 0.5rem 0 0;
+  text-transform: uppercase;
+}
+
+.section-lead {
+  font-size: 1.1rem;
+  max-width: 62ch;
+  margin-top: 1rem;
+  opacity: 0.9;
+}
+
+/* Buttons */
+.btn-primary, .btn-outline, .btn-dark, .btn-butter, .btn-access {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 1rem 1.75rem;
+  border: var(--border-ink);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--color-cherry);
+  color: var(--color-cream);
+  box-shadow: var(--shadow-hard);
+}
+
+.btn-primary:hover {
+  background: var(--color-burgundy);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--color-chocolate);
+}
+
+.btn-outline {
+  background: var(--color-cream);
+  color: var(--color-chocolate);
+  box-shadow: var(--shadow-hard);
+}
+
+.btn-outline:hover {
+  background: var(--color-butter);
+  transform: translate(-2px, -2px);
+}
+
+.btn-dark {
+  background: var(--color-chocolate);
+  color: var(--color-cream);
+  margin-top: 1.25rem;
+}
+
+.btn-dark:hover {
+  background: var(--color-cherry);
+}
+
+.btn-butter {
+  background: var(--color-butter);
+  color: var(--color-chocolate);
+  box-shadow: 5px 5px 0px var(--color-cherry);
+}
+
+.btn-butter:hover {
+  background: var(--color-pink);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ============================================================================
+   01 — THE SECRET CLUB DOOR
+============================================================================ */
+.secret-door {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: var(--color-burgundy);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.secret-door.is-opening .door-panel--left {
+  transform: translateX(-100%);
+}
+
+.secret-door.is-opening .door-panel--right {
+  transform: translateX(100%);
+}
+
+.secret-door.is-opening .door-card {
+  opacity: 0;
+  transform: scale(0.94) translateY(-18px);
+}
+
+.secret-door.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.door-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(244, 168, 195, 0.14), transparent 50%),
+    var(--color-burgundy);
+  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 1;
+}
+
+.door-panel--left {
+  left: 0;
+  border-right: 1px solid rgba(245, 220, 134, 0.25);
+}
+
+.door-panel--right {
+  right: 0;
+  border-left: 1px solid rgba(245, 220, 134, 0.25);
+}
+
+.door-card {
+  position: relative;
+  z-index: 2;
+  width: min(640px, 94vw);
+  background: var(--color-cream);
+  color: var(--color-chocolate);
+  border: 2px solid var(--color-chocolate);
+  box-shadow: 12px 12px 0px var(--color-cherry);
+  padding: 0.75rem;
+  transition: opacity 0.55s ease, transform 0.65s ease;
+}
+
+.door-card__inner {
+  border: 1.5px solid var(--color-cherry);
+  padding: clamp(1.75rem, 4.5vw, 3.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.door-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(56, 36, 31, 0.2);
+  padding-bottom: 0.9rem;
+}
+
+.door-script {
+  color: var(--color-cherry);
+  margin: 0 0 0.4rem;
+}
+
+.door-masthead {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7.5vw, 5.2rem);
+  line-height: 0.92;
+  margin: 0;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+}
+
+.door-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem auto;
+}
+
+.door-divider span {
+  height: 1px;
+  width: 75px;
+  background: var(--color-chocolate);
+}
+
+.bow-icon {
+  font-style: normal;
+  font-size: 1.1rem;
+}
+
+.door-tagline {
+  font-size: 1rem;
+  font-weight: 500;
+  max-width: 40ch;
+  margin: 0 auto;
+}
+
+.btn-access {
+  background: var(--color-cherry);
+  color: var(--color-cream);
+  font-size: 0.9rem;
+  padding: 1.2rem 2.5rem;
+  box-shadow: var(--shadow-hard);
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.btn-access:hover {
+  background: var(--color-chocolate);
+  transform: translate(-2px, -2px);
+}
+
+.door-controls {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sound-toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.sound-toggle__box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--color-chocolate);
+  background: var(--color-cream);
+  display: inline-block;
+  position: relative;
+}
+
+.sound-toggle input:checked + .sound-toggle__box {
+  background: var(--color-cherry);
+}
+
+.sound-toggle input:checked + .sound-toggle__box::after {
+  content: "✓";
+  color: var(--color-cream);
+  font-size: 11px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* ============================================================================
+   STICKY EDITORIAL NAVIGATION
+============================================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--color-cream);
+  border-bottom: var(--border-ink);
+}
+
+.header-inner {
+  width: min(1320px, 94vw);
+  margin: 0 auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-cherry);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+.primary-nav a {
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.primary-nav a:not(.nav-pill)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--color-cherry);
+  transition: width 0.25s ease;
+}
+
+.primary-nav a:not(.nav-pill):hover::after {
+  width: 100%;
+}
+
+.nav-pill {
+  background: var(--color-cherry);
+  color: var(--color-cream);
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid var(--color-chocolate);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: var(--border-ink);
+  padding: 0.55rem;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-chocolate);
+  display: block;
+}
+
+/* ============================================================================
+   02 — THE EDITORIAL HERO
+============================================================================ */
+.hero-section {
+  background: var(--color-cream);
+  border-bottom: var(--border-ink);
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.marquee-bar {
+  background: var(--color-chocolate);
+  color: var(--color-butter);
+  padding: 0.65rem 0;
+  overflow: hidden;
+  border-bottom: var(--border-ink);
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: marqueeScroll 28s linear infinite;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.issue-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.badge-pill {
+  background: var(--color-butter);
+  color: var(--color-chocolate);
+  border: var(--border-ink);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7.6vw, 6.8rem);
+  line-height: 0.91;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.hero-headline span {
+  display: block;
+}
+
+.hero-headline--accent {
+  color: var(--color-cherry);
+  font-style: italic;
+}
+
+.hero-honoree-block {
+  margin-top: 2rem;
+  padding: 1.35rem 1.5rem;
+  background: var(--color-pink);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard);
+}
+
+.hero-bride-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.hero-subcopy {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.editorial-frame {
+  position: relative;
+  max-width: 460px;
+  margin-left: auto;
+}
+
+.ribbon-badge {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  z-index: 4;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--color-cherry);
+  color: var(--color-cream);
+  border: 2px solid var(--color-chocolate);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  transform: rotate(-12deg);
+  box-shadow: 4px 4px 0 var(--color-chocolate);
+}
+
+.ribbon-badge span {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.bow-ornament {
+  position: absolute;
+  top: -28px;
+  right: 22px;
+  z-index: 4;
+}
+
+.portrait-card {
+  margin: 0;
+  background: var(--color-cream);
+  border: 2px solid var(--color-chocolate);
+  box-shadow: 12px 12px 0px var(--color-burgundy);
+  padding: 0.85rem;
+}
+
+.portrait-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--color-chocolate);
+}
+
+.portrait-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   03 — THE BRIDE'S FILE
+============================================================================ */
+.bride-file-section {
+  background: var(--color-pink);
+}
+
+.dossier-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.dossier-photo-wrap {
+  position: relative;
+  border: 2px solid var(--color-chocolate);
+  background: var(--color-cream);
+  padding: 0.8rem;
+  box-shadow: var(--shadow-hard);
+}
+
+.dossier-photo-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.dossier-stamp {
+  position: absolute;
+  bottom: 22px;
+  right: -14px;
+  background: var(--color-butter);
+  color: var(--color-chocolate);
+  border: var(--border-ink);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-align: center;
+  transform: rotate(-6deg);
+  box-shadow: 4px 4px 0 var(--color-chocolate);
+}
+
+.dossier-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  background: var(--color-cream);
+  border: var(--border-ink);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-hard);
+}
+
+.meta-item p {
+  margin: 0.3rem 0 0;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.dossier-bio {
+  margin: 1.75rem 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--color-burgundy);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.4;
+  border: var(--border-ink);
+}
+
+.fun-facts-heading {
+  margin-bottom: 0.9rem;
+}
+
+.fun-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.fact-card {
+  background: var(--color-cream);
+  border: var(--border-ink);
+  padding: 1.25rem;
+  box-shadow: 4px 4px 0 var(--color-chocolate);
+}
+
+.fact-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-cherry);
+  line-height: 1;
+}
+
+.fact-card h4 {
+  margin: 0.45rem 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fact-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ============================================================================
+   04 — THE APPOINTMENT (EVENT DETAILS)
+============================================================================ */
+.appointment-section {
+  background: var(--color-burgundy);
+  color: var(--color-cream);
+}
+
+.appointment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.editorial-card {
+  color: var(--color-chocolate);
+  border: 2px solid var(--color-chocolate);
+  padding: 2rem;
+  box-shadow: 8px 8px 0px var(--color-cherry);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.editorial-card--cream { background: var(--color-cream); }
+.editorial-card--butter { background: var(--color-butter); }
+.editorial-card--pink { background: var(--color-pink); }
+
+.card-index {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--color-cherry);
+}
+
+.editorial-card h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0.85rem 0;
+}
+
+.card-highlight {
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+
+/* ============================================================================
+   05 — THE COUNTDOWN
+============================================================================ */
+.countdown-section {
+  background: var(--color-butter);
+  text-align: center;
+}
+
+.countdown-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 1;
+  margin: 0.6rem auto 2.5rem;
+  max-width: 18ch;
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+.time-unit {
+  background: var(--color-cream);
+  border: 2px solid var(--color-chocolate);
+  box-shadow: var(--shadow-hard);
+  min-width: clamp(110px, 18vw, 165px);
+  padding: 1.5rem 1rem;
+}
+
+.time-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--color-cherry);
+  transition: transform 0.25s ease;
+}
+
+.time-number.tick {
+  transform: translateY(-4px);
+}
+
+.time-sep {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.countdown-status {
+  margin-top: 1.5rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--color-cherry);
+}
+
+/* ============================================================================
+   06 — DRESS CODE
+============================================================================ */
+.dress-section {
+  background: var(--color-cream);
+}
+
+.dress-rule-banner {
+  display: inline-block;
+  background: var(--color-butter);
+  border: var(--border-ink);
+  padding: 0.85rem 1.25rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.swatches-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0 2.75rem;
+}
+
+.swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: #fff;
+  border: var(--border-ink);
+  padding: 0.55rem 1rem;
+  box-shadow: 3px 3px 0 var(--color-chocolate);
+}
+
+.swatch-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-chocolate);
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.look-card {
+  background: #fff;
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.look-card:hover {
+  transform: translateY(-6px);
+}
+
+.look-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-bottom: var(--border-ink);
+}
+
+.look-card__body {
+  padding: 1.35rem;
+}
+
+.look-card__body h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin: 0.35rem 0 0.5rem;
+}
+
+/* ============================================================================
+   07 — THE LINEUP (ITINERARY)
+============================================================================ */
+.lineup-section {
+  background: var(--color-cream);
+}
+
+.lineup-layout {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.lineup-intro {
+  position: sticky;
+  top: 96px;
+}
+
+.lineup-note {
+  color: var(--color-cherry);
+  margin-top: 1rem;
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--border-ink);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 135px 1fr;
+  gap: 1.25rem;
+  padding: 1.65rem 0.75rem;
+  border-bottom: var(--border-ink);
+  transition: background-color 0.25s ease;
+}
+
+.timeline-item:hover {
+  background: var(--color-butter);
+}
+
+.timeline-time {
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--color-cherry);
+  padding-top: 0.25rem;
+}
+
+.timeline-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin: 0 0 0.35rem;
+}
+
+.timeline-content p {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+/* ============================================================================
+   08 — RSVP
+============================================================================ */
+.rsvp-section {
+  background: var(--color-pink);
+}
+
+.rsvp-shell {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  background: var(--color-cream);
+  border: 2px solid var(--color-chocolate);
+  box-shadow: 12px 12px 0 var(--color-burgundy);
+  padding: clamp(1.75rem, 4.5vw, 3.5rem);
+}
+
+.rsvp-deadline-box {
+  display: inline-block;
+  background: var(--color-butter);
+  border: var(--border-ink);
+  padding: 0.55rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.integration-notice {
+  background: #fff;
+  border-left: 4px solid var(--color-cherry);
+  padding: 1rem 1.15rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label.micro-label {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  color: var(--color-chocolate);
+  border: var(--border-ink);
+  border-radius: 0;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--color-cherry);
+  outline-offset: 1px;
+}
+
+.form-error {
+  color: var(--color-cherry);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.rsvp-confirmation {
+  background: var(--color-butter);
+  border: 2px solid var(--color-chocolate);
+  padding: 2rem;
+  text-align: center;
+}
+
+.rsvp-confirmation h3 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  margin: 0.75rem 0;
+}
+
+.pass-ticket {
+  background: var(--color-cream);
+  border: 1.5px dashed var(--color-chocolate);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.confirm-disclaimer {
+  font-size: 0.82rem;
+  opacity: 0.88;
+  margin-bottom: 1.25rem;
+}
+
+/* ============================================================================
+   09 — THE EVIDENCE (PHOTO DIARY)
+============================================================================ */
+.evidence-section {
+  background: var(--color-chocolate);
+  color: var(--color-cream);
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+.evidence-card {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-chocolate);
+  border: 2px solid var(--color-butter);
+  padding: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.evidence-card:hover {
+  transform: scale(1.015);
+}
+
+.evidence-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.evidence-card figcaption {
+  padding-top: 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ============================================================================
+   10 — NOTES FOR THE BRIDE
+============================================================================ */
+.notes-section {
+  background: var(--color-cream);
+}
+
+.notes-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.note-composer {
+  background: var(--color-butter);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard);
+  padding: 1.75rem;
+}
+
+.composer-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  margin: 0 0 1.25rem;
+}
+
+.storage-disclaimer {
+  font-size: 0.78rem;
+  margin-top: 1rem;
+  opacity: 0.85;
+}
+
+.notes-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.note-card {
+  background: #fff;
+  border: var(--border-ink);
+  box-shadow: 5px 5px 0 var(--color-pink);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.note-card:nth-child(even) {
+  background: var(--color-pink);
+  box-shadow: 5px 5px 0 var(--color-chocolate);
+}
+
+.note-quote {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.35;
+  margin: 0 0 1.15rem;
+}
+
+.note-meta strong {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+
+.note-meta span {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ============================================================================
+   11 — THE GIFT EDIT
+============================================================================ */
+.gift-section {
+  background: var(--color-butter);
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.gift-card {
+  background: var(--color-cream);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gift-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  margin: 0.65rem 0;
+}
+
+/* ============================================================================
+   12 — THE FINAL PAGE
+============================================================================ */
+.closing-section {
+  background: var(--color-burgundy);
+  color: var(--color-cream);
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+}
+
+.closing-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.closing-visual img {
+  border: 2px solid var(--color-butter);
+  box-shadow: 10px 10px 0 var(--color-cherry);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.closing-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  line-height: 0.96;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.closing-headline span {
+  display: block;
+}
+
+.closing-message {
+  font-size: 1.1rem;
+  max-width: 54ch;
+  line-height: 1.7;
+}
+
+.closing-signature {
+  color: var(--color-butter);
+  margin: 1.5rem 0 2rem;
+}
+
+.closing-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 248, 235, 0.25);
+}
+
+/* ============================================================================
+   LIGHTBOX VIEWER
+============================================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(56, 36, 31, 0.95);
+  color: var(--color-cream);
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-figure {
+  max-width: min(560px, 86vw);
+  margin: 0;
+  text-align: center;
+}
+
+.lightbox-figure img {
+  max-height: 74vh;
+  margin: 0 auto;
+  border: 2px solid var(--color-butter);
+}
+
+.lightbox-figure figcaption {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--color-cherry);
+  color: var(--color-cream);
+  border: 1.5px solid var(--color-cream);
+  padding: 0.6rem 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-butter);
+  color: var(--color-chocolate);
+  border: 2px solid var(--color-chocolate);
+  width: 48px;
+  height: 48px;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+.lightbox-prev { left: 1.5rem; }
+.lightbox-next { right: 1.5rem; }
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+============================================================================ */
+@media (max-width: 980px) {
+  .hero-grid,
+  .dossier-layout,
+  .lineup-layout,
+  .rsvp-shell,
+  .notes-layout,
+  .closing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-grid,
+  .lookbook-grid,
+  .gift-grid,
+  .fun-facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-frame {
+    margin: 0 auto;
+  }
+
+  .lineup-intro {
+    position: static;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--color-cream);
+    border-bottom: var(--border-ink);
+    flex-direction: column;
+    padding: 1.5rem;
+    display: none;
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .dossier-meta-grid,
+  .form-row,
+  .evidence-grid,
+  .notes-wall-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .time-sep {
+    display: none;
+  }
+}
+```[cite: 11]
